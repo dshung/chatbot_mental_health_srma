@@ -170,31 +170,10 @@ any of them drift from a clean re-run.
 This gives reviewers a public badge that the supplement reproduces on a
 clean machine.
 
-## License
-
-MIT — see `LICENSE`. The Guingrich (2025) raw data at
-`osf_data/guingrich_2024/dat.csv` is included under the Open Science
-Framework licence terms of the original deposit; redistribute that file
-only under those terms, not under this MIT licence.
-
 ## How to cite
 
 Update the placeholder with your final citation once the parent paper is
 out:
 
-> [authors] (2026). Code and data supplement for *[paper title].*
 > https://github.com/dshung/chatbot_mental_health_srma.
 
-## Adding a new pool to the SRMA
-
-Future quantitative pools (e.g. depression, anxiety) should follow the
-same pattern under `meta_analysis/<pool_name>/`:
-
-1. Author `extracted_inputs.csv` (closed enums for `design_type`, `method`,
-   `source_sign_convention`) and `exclusions.csv`.
-2. Reuse `derive_effects.py` as-is; extend the `scoring_type` enum only if
-   a new Path C scoring scheme is needed.
-3. Pin Path C raw-data SHA-256 in the inputs CSV.
-4. Add a pool-specific `run_meta_analysis.R` (or reuse the existing one as
-   a template) plus a `README.md` + `DEVIATIONS.md`.
-5. Wire the new pool into the top-level `Makefile` and CI workflow.
