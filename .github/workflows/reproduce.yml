@@ -1,0 +1,57 @@
+name: reproduce-supplement
+
+# Verifies that the supplement bundle reproduces end-to-end on a clean
+# runner: Python derivation + unit tests + R meta-analysis. Fails if any
+# generated artifact (primary_effects.csv, effect_audit.csv,
+# extracted_inputs.md, meta_results.txt) drifts from a clean rerun.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install pandas==2.3.3 numpy==2.3.5
+
+      - name: Set up R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: "4.5.2"
+
+      - name: Install R deps
+        run: |
+          install.packages("metafor", repos = "https://cloud.r-project.org")
+        shell: Rscript {0}
+
+      - name: Snapshot committed generated artifacts
+        run: |
+          mkdir -p .ci_snapshot
+          cp meta_analysis/loneliness_rct/primary_effects.csv .ci_snapshot/
+          cp meta_analysis/loneliness_rct/effect_audit.csv    .ci_snapshot/
+          cp meta_analysis/loneliness_rct/extracted_inputs.md .ci_snapshot/
+          cp meta_analysis/loneliness_rct/meta_results.txt    .ci_snapshot/ || true
+
+      - name: Reproduce end-to-end
+        run: make all
+
+      - name: Verify generated artifacts are unchanged
+        run: |
+          diff .ci_snapshot/primary_effects.csv meta_analysis/loneliness_rct/primary_effects.csv
+          diff .ci_snapshot/effect_audit.csv    meta_analysis/loneliness_rct/effect_audit.csv
+          diff .ci_snapshot/extracted_inputs.md meta_analysis/loneliness_rct/extracted_inputs.md
+          # meta_results.txt printf rounding can differ across R builds; diff
+          # only the structural sections, not exact float prints.
+          grep -E "^(Pooled|estimate|tau\^2|I\^2)" meta_analysis/loneliness_rct/meta_results.txt

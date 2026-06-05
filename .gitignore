@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+
+# R
+.Rhistory
+.RData
+.Rapp.history
+.Rproj.user/
+.Ruserdata
+*.Rcheck/
+# Local lib used by run_meta_analysis.R when metafor isn't already installed.
+meta_analysis/loneliness_rct/.Rlibs/
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo

@@ -1,0 +1,23 @@
+[project]
+name = "loneliness-rct-effect-derivation"
+version = "1.0.0"
+description = "Single-source-of-truth derivation of Hedges' g effect sizes for the AI-chatbot vs control loneliness meta-analysis. Methods-supplement code bundle for publication review."
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "LSRMA loneliness RCT working group" },
+]
+dependencies = [
+    "pandas==2.3.3",
+    "numpy==2.3.5",
+]
+
+[project.scripts]
+derive-effects = "derive_effects:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["derive_effects"]
