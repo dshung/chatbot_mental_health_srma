@@ -1,4 +1,4 @@
-# chatbot_mental_health_srma
+# Loneliness-RCT meta-analysis — code & data supplement
 
 Code and data supplement for the systematic review and meta-analysis (SRMA)
 of AI-chatbot trials on mental-health outcomes.
