@@ -285,13 +285,3 @@ others under the listed dependencies.
 - `osf_data/guingrich_2024/dat.csv` -- Path C raw data (or pointer to OSF
   DOI in `c_data_source_url` if licensing precludes redistribution).
 
-Everything else in the wider repository is out of scope for the supplement.
-
-## Out-of-scope
-
-- Automated wiring from `quantitative_extraction/outputs/*.json` into
-  `extracted_inputs.csv` -- the latter remains manually authored; per-study
-  provenance is documented via `source_page` and `source_table_or_text`.
-- Changes to `metafor` or REML model choice in `run_meta_analysis.R`.
-- PRISMA flow diagram and table-of-included-studies characteristics
-  (those live in the main paper).
